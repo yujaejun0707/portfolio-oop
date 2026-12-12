@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>유재준 | 포트폴리오 (OOP 개선)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Pretendard', 'Malgun Gothic', sans-serif; background-color: #f4f6f9; color: #222; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #002d56, #005b9f); color: white; text-align: center; padding: 60px 20px; }
+        header h1 { font-size: 2.4rem; margin-bottom: 10px; }
+        header p { font-size: 1.1rem; opacity: 0.9; }
+        .container { max-width: 850px; margin: -30px auto 40px; padding: 0 20px; }
+
+        /* 전체 섹션 제어 바 */
+        .toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+        .toolbar button { background: white; border: 1px solid #cbd5e1; color: #002d56; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .toolbar button:hover { background: #e7f1ff; }
+
+        /* 카드 및 접힘/펼침 스타일 */
+        .card { background: white; border-radius: 12px; padding: 26px 30px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); }
+        .section-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-bottom: 2px solid #e9ecef; padding-bottom: 8px; margin-bottom: 16px; user-select: none; }
+        .section-header.collapsed { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .section-header h2 { color: #002d56; font-size: 1.35rem; margin: 0; border: none; padding: 0; }
+        .toggle-icon { color: #005b9f; font-size: 0.9rem; font-weight: bold; }
+        .section-body.hidden { display: none; }
+
+        /* 기술 스택 필터 버튼 & 배지 */
+        .filter-group { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+        .filter-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 5px 12px; border-radius: 16px; font-size: 0.85rem; font-weight: bold; cursor: pointer; }
+        .filter-btn.active { background: #005b9f; color: white; border-color: #005b9f; }
+        .badge-container { display: flex; flex-wrap: wrap; gap: 10px; }
+        .badge { background-color: #e7f1ff; color: #004085; padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+        .empty-text { color: #64748b; font-size: 0.95rem; }
+
+        ul { list-style-position: inside; }
+        li { margin-bottom: 8px; }
+        a { color: #005b9f; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+        footer { text-align: center; padding: 20px; color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>유재준 (Jaejun Yu)</h1>
+        <p>한국외국어대학교 공과대학 컴퓨터공학부 | 객체지향 프로그래밍 수강생</p>
+    </header>
+
+    <div class="container">
+        <div class="toolbar">
+            <button type="button" id="expand-all-btn">모두 펼치기</button>
+            <button type="button" id="collapse-all-btn">모두 접기</button>
+        </div>
+
+        <section class="card" id="section-about">
+            <div class="section-header">
+                <h2>👋 자기소개 (About Me)</h2>
+                <span class="toggle-icon">▼ 접기</span>
+            </div>
+            <div class="section-body">
+                <p>안녕하세요! 한국외국어대학교 컴퓨터공학부에 재학 중인 <strong>유재준</strong>입니다.<br>객체지향 프로그래밍(OOP)의 핵심 개념을 학습하며 확장성 있는 소프트웨어를 설계하는 역량을 키우고 있습니다.</p>
+            </div>
+        </section>
+
+        <section class="card" id="section-skills">
+            <div class="section-header">
+                <h2>💻 기술 스택 (Tech Stack)</h2>
+                <span class="toggle-icon">▼ 접기</span>
+            </div>
+            <div class="section-body">
+                <div class="filter-group" id="skill-filters">
+                    <button type="button" class="filter-btn active" data-category="ALL">전체 (ALL)</button>
+                    <button type="button" class="filter-btn" data-category="Language">프로그래밍 언어</button>
+                    <button type="button" class="filter-btn" data-category="Tool">웹 & 개발 도구</button>
+                </div>
+                <div class="badge-container" id="skill-list"></div>
+            </div>
+        </section>
+
+        <section class="card" id="section-goals">
+            <div class="section-header">
+                <h2>📚 학습 목표 및 활동</h2>
+                <span class="toggle-icon">▼ 접기</span>
+            </div>
+            <div class="section-body">
+                <ul>
+                    <li><strong>객체지향 프로그래밍:</strong> 클래스 설계, 캡슐화, 객체 간 책임과 협력 이해</li>
+                    <li><strong>GitHub 활용:</strong> 버전 관리 습관화 및 오픈소스 경험</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card" id="section-contact">
+            <div class="section-header">
+                <h2>📫 연락처 (Contact)</h2>
+                <span class="toggle-icon">▼ 접기</span>
+            </div>
+            <div class="section-body">
+                <ul>
+                    <li><strong>Email:</strong> <a href="mailto:jaejun0707@hufs.ac.kr">jaejun0707@hufs.ac.kr</a></li>
+                    <li><strong>GitHub:</strong> <a href="https://github.com/yujaejun0707" target="_blank">https://github.com/yujaejun0707</a></li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>&copy; 2026 Jaejun Yu. Hosted on GitHub Pages.</footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
